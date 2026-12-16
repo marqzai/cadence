@@ -59,7 +59,7 @@ Section: video
 Priority: optional
 Architecture: ${deb_arch}
 Installed-Size: ${installed_size}
-Depends: libc6, libgcc-s1, libfontconfig1, libxkbcommon0
+Depends: libc6, libgcc-s1, libfontconfig1, libxkbcommon0, libxkbcommon-x11-0
 Recommends: ffmpeg
 Maintainer: Cadence Contributors <cadence@users.noreply.github.com>
 Description: Local studio for kinetic captions and animated titles

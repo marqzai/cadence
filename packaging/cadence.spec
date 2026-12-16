@@ -8,6 +8,7 @@ URL:            https://github.com/marqzdt/cadence
 Requires:       glibc
 Requires:       fontconfig
 Requires:       libxkbcommon
+Requires:       libxkbcommon-x11
 Recommends:     ffmpeg
 
 %global debug_package %{nil}

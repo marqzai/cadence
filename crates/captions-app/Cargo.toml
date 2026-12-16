@@ -5,8 +5,8 @@ edition.workspace = true
 license.workspace = true
 
 [dependencies]
-captions-client = { version = "0.1.0", path = "../captions-client" }
-captions-core = { version = "0.1.0", path = "../captions-core" }
+captions-client = { version = "0.1.0-beta.1", path = "../captions-client" }
+captions-core = { version = "0.1.0-beta.1", path = "../captions-core" }
 eframe = "0.38.0"
 egui = "0.38.0"
 gif = "0.14.2"

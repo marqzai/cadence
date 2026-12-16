@@ -5,7 +5,7 @@
 <h1 align="center">Cadence</h1>
 
 <p align="center">
-  <a href="https://github.com/murphases/cadence/stargazers"><img src="https://img.shields.io/github/stars/murphases/cadence?style=flat" alt="GitHub stars"></a>
+  <a href="https://github.com/marqzdt/cadence/stargazers"><img src="https://img.shields.io/github/stars/marqzdt/cadence?style=flat" alt="GitHub stars"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-AGPL--3.0--or--later-blue.svg" alt="License AGPL-3.0-or-later"></a>
   <img src="https://img.shields.io/badge/rust-edition%202021-orange.svg" alt="Rust 2021">
   <a href="docs/TEMPLATES.md"><img src="https://img.shields.io/badge/templates-41%20animated-8A2BE2.svg" alt="41 Animated Templates"></a>
@@ -78,7 +78,7 @@ cadence-cli editor push demo.ccproj --editor film --port 9886 --token <64 hex> -
 Install the [`cadence` skill](skills/cadence/SKILL.md) in your agent's workspace. It guides the agent through transcription, caption styling, preview, and delivery.
 
 ```bash
-npx skills add murphases/cadence --skill cadence
+npx skills add marqzdt/cadence --skill cadence
 ```
 
 To try the skill from a local checkout, run `npx skills add /path/to/cadence --skill cadence` from the workspace where you want to use it.
@@ -207,7 +207,7 @@ render_frame_with_words(template, text, style, words, w, h, t, dur) ──► RG
 | [`crates/captions-client`](crates/captions-client) | `EditorAdapter` trait, standalone Control Protocol TCP JSON-line client for **FilmCraft** (`9886`) and **EffectCraft** (`9877`), and live `ResolveStudioAdapter` connector for **DaVinci Resolve Studio**. |
 | [`crates/captions-app`](crates/captions-app) | Binaries `cadence` (`egui`/`eframe` GUI, `History<T>` undo stack, `faster-whisper`, `llama.cpp`/GGUF Creative Direction), `cadence-cli` (headless `--json` CLI), and `cadence-mcp` (JSON-RPC 2.0 MCP server). |
 | [`assets/`](assets) | Bundled OFL fonts (`fonts/`), official icons (`icons/`), and the 41 preview GIFs (`previews/`). |
-| [`packaging/`](packaging) | Flatpak manifest (`io.github.marqz.Cadence`), `.desktop`, AppStream metadata, and Linux build scripts. |
+| [`packaging/`](packaging) | Flatpak manifest (`io.github.marqzdt.Cadence`), `.desktop`, AppStream metadata, and Linux build scripts. |
 
 ## Packaging and Docker
 
@@ -261,18 +261,18 @@ cargo run --release -p captions-core --example previews  # regenerates all 41 pr
 
 ## Community
 
-- [Report a bug or request a feature](https://github.com/murphases/cadence/issues).
+- [Report a bug or request a feature](https://github.com/marqzdt/cadence/issues).
 - [Contribute to Cadence](CONTRIBUTING.md), including code, documentation, and templates.
 - [Report a security issue](.github/SECURITY.md).
 - Explore the [roadmap](docs/ROADMAP.md) and the [template catalog](docs/TEMPLATES.md).
 
 ## Star History
 
-<a href="https://www.star-history.com/#murphases/cadence&Date">
+<a href="https://www.star-history.com/#marqzdt/cadence&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=murphases/cadence&type=Date&theme=dark">
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=murphases/cadence&type=Date">
-    <img alt="Star History chart for murphases/cadence" src="https://api.star-history.com/svg?repos=murphases/cadence&type=Date">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=marqzdt/cadence&type=Date&theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=marqzdt/cadence&type=Date">
+    <img alt="Star History chart for marqzdt/cadence" src="https://api.star-history.com/svg?repos=marqzdt/cadence&type=Date">
   </picture>
 </a>
 

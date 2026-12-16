@@ -15,7 +15,7 @@ Single window, dark theme by default, 3 main regions:
    - Actions: **Render and insert all**, **Insert/update cue** (re-renders only the selected cue and replaces its clip), **Placement**: playhead / start / SRT times.
 4. **Footer**: render and insertion log/progress. During video or PNG generation, periodically reports completed frames per cue.
 
-Persisted state: `config.json` and `presets/` live in `${XDG_CONFIG_HOME:-~/.config}/cadence/` natively and in `~/.var/app/io.github.marqz.Cadence/config/cadence/` inside the Flatpak. The `.ccproj` project stores cues, styling, and cue→clip mappings.
+Persisted state: `config.json` and `presets/` live in `${XDG_CONFIG_HOME:-~/.config}/cadence/` natively and in `~/.var/app/io.github.marqzdt.Cadence/config/cadence/` inside the Flatpak. The `.ccproj` project stores cues, styling, and cue→clip mappings.
 
 Projects are saved via atomic replacement. When opening older projects, existing caption and clip IDs are preserved; duplicate IDs across captions are rejected as ambiguous.
 

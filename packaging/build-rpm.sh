@@ -3,6 +3,7 @@ set -eu
 
 root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 version=$(awk -F'"' '/^version[[:space:]]*=/ {print $2; exit}' "$root/Cargo.toml")
+rpm_version=$(printf '%s' "$version" | sed 's/-/~/')
 out_dir="${OUT_DIR:-$root/dist}"
 mkdir -p "$out_dir"
 
@@ -28,8 +29,8 @@ if command -v strip >/dev/null 2>&1; then
     strip --strip-unneeded "$work/SOURCES/cadence" "$work/SOURCES/cadence-cli" "$work/SOURCES/cadence-mcp" 2>/dev/null || true
 fi
 
-cp "$root/packaging/io.github.marqz.Cadence.desktop" "$work/SOURCES/"
-cp "$root/packaging/io.github.marqz.Cadence.metainfo.xml" "$work/SOURCES/"
+cp "$root/packaging/io.github.marqzdt.Cadence.desktop" "$work/SOURCES/"
+cp "$root/packaging/io.github.marqzdt.Cadence.metainfo.xml" "$work/SOURCES/"
 cp "$root/assets/icons/cadence-512.png" "$work/SOURCES/"
 cp "$root/assets/icons/cadence-256.png" "$work/SOURCES/"
 cp "$root/assets/icons/cadence-128.png" "$work/SOURCES/"
@@ -40,7 +41,7 @@ cp "$root/packaging/cadence.spec" "$work/SPECS/cadence.spec"
 
 rpmbuild -bb \
     --define "_topdir $work" \
-    --define "_version $version" \
+    --define "_version $rpm_version" \
     "$work/SPECS/cadence.spec"
 
 rpm_file=$(find "$work/RPMS" -name '*.rpm' | head -n 1)

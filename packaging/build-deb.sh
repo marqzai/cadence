@@ -3,6 +3,7 @@ set -eu
 
 root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 version=$(awk -F'"' '/^version[[:space:]]*=/ {print $2; exit}' "$root/Cargo.toml")
+deb_version=$(printf '%s' "$version" | sed 's/-/~/')
 out_dir="${OUT_DIR:-$root/dist}"
 mkdir -p "$out_dir"
 
@@ -38,12 +39,12 @@ if command -v strip >/dev/null 2>&1; then
     strip --strip-unneeded "$pkg/usr/bin/cadence" "$pkg/usr/bin/cadence-cli" "$pkg/usr/bin/cadence-mcp" 2>/dev/null || true
 fi
 
-install -Dm644 "$root/packaging/io.github.marqz.Cadence.desktop" "$pkg/usr/share/applications/io.github.marqz.Cadence.desktop"
-install -Dm644 "$root/packaging/io.github.marqz.Cadence.metainfo.xml" "$pkg/usr/share/metainfo/io.github.marqz.Cadence.metainfo.xml"
-install -Dm644 "$root/assets/icons/cadence-512.png" "$pkg/usr/share/icons/hicolor/512x512/apps/io.github.marqz.Cadence.png"
-install -Dm644 "$root/assets/icons/cadence-256.png" "$pkg/usr/share/icons/hicolor/256x256/apps/io.github.marqz.Cadence.png"
-install -Dm644 "$root/assets/icons/cadence-128.png" "$pkg/usr/share/icons/hicolor/128x128/apps/io.github.marqz.Cadence.png"
-install -Dm644 "$root/assets/icons/cadence-64.png" "$pkg/usr/share/icons/hicolor/64x64/apps/io.github.marqz.Cadence.png"
+install -Dm644 "$root/packaging/io.github.marqzdt.Cadence.desktop" "$pkg/usr/share/applications/io.github.marqzdt.Cadence.desktop"
+install -Dm644 "$root/packaging/io.github.marqzdt.Cadence.metainfo.xml" "$pkg/usr/share/metainfo/io.github.marqzdt.Cadence.metainfo.xml"
+install -Dm644 "$root/assets/icons/cadence-512.png" "$pkg/usr/share/icons/hicolor/512x512/apps/io.github.marqzdt.Cadence.png"
+install -Dm644 "$root/assets/icons/cadence-256.png" "$pkg/usr/share/icons/hicolor/256x256/apps/io.github.marqzdt.Cadence.png"
+install -Dm644 "$root/assets/icons/cadence-128.png" "$pkg/usr/share/icons/hicolor/128x128/apps/io.github.marqzdt.Cadence.png"
+install -Dm644 "$root/assets/icons/cadence-64.png" "$pkg/usr/share/icons/hicolor/64x64/apps/io.github.marqzdt.Cadence.png"
 
 install -Dm644 "$root/LICENSE" "$pkg/usr/share/doc/cadence/LICENSE"
 install -d "$pkg/usr/share/doc/cadence/fonts"
@@ -53,7 +54,7 @@ installed_size=$(du -sk "$pkg/usr" | awk '{print $1}')
 mkdir -p "$pkg/DEBIAN"
 cat > "$pkg/DEBIAN/control" <<EOF
 Package: cadence
-Version: ${version}
+Version: ${deb_version}
 Section: video
 Priority: optional
 Architecture: ${deb_arch}

@@ -562,7 +562,7 @@ dependencies = [
 
 [[package]]
 name = "captions-app"
-version = "0.1.0"
+version = "0.1.0-beta.1"
 dependencies = [
  "captions-client",
  "captions-core",
@@ -576,7 +576,7 @@ dependencies = [
 
 [[package]]
 name = "captions-client"
-version = "0.1.0"
+version = "0.1.0-beta.1"
 dependencies = [
  "serde",
  "serde_json",
@@ -585,7 +585,7 @@ dependencies = [
 
 [[package]]
 name = "captions-core"
-version = "0.1.0"
+version = "0.1.0-beta.1"
 dependencies = [
  "fontdb",
  "gif",

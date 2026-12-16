@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <component type="desktop-application">
-  <id>io.github.marqz.Cadence</id>
+  <id>io.github.marqzdt.Cadence</id>
   <metadata_license>CC0-1.0</metadata_license>
   <project_license>AGPL-3.0-or-later</project_license>
   <name>Cadence</name>
@@ -13,9 +13,9 @@
       and direct integration with FilmCraft, EffectCraft, and DaVinci Resolve.
     </p>
   </description>
-  <launchable type="desktop-id">io.github.marqz.Cadence.desktop</launchable>
-  <url type="homepage">https://github.com/murphases/cadence</url>
-  <url type="bugtracker">https://github.com/murphases/cadence/issues</url>
+  <launchable type="desktop-id">io.github.marqzdt.Cadence.desktop</launchable>
+  <url type="homepage">https://github.com/marqzdt/cadence</url>
+  <url type="bugtracker">https://github.com/marqzdt/cadence/issues</url>
   <provides>
     <binary>cadence</binary>
     <binary>cadence-cli</binary>

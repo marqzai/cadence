@@ -18,11 +18,11 @@ cargo vendor --locked "$source_dir/vendor" >/dev/null
 printf '[source.crates-io]\nreplace-with = "vendored-sources"\n[source.vendored-sources]\ndirectory = "vendor"\n' > "$source_dir/.cargo/config.toml"
 
 if command -v flatpak-builder >/dev/null 2>&1; then
-    flatpak-builder --disable-rofiles-fuse --default-branch=stable --repo="$work/repo" --state-dir="$work/state" "$work/build" "$source_dir/packaging/io.github.marqz.Cadence.yml"
+    flatpak-builder --disable-rofiles-fuse --default-branch=stable --repo="$work/repo" --state-dir="$work/state" "$work/build" "$source_dir/packaging/io.github.marqzdt.Cadence.yml"
 else
-    flatpak run --filesystem="$work":create org.flatpak.Builder --disable-rofiles-fuse --default-branch=stable --repo="$work/repo" --state-dir="$work/state" "$work/build" "$source_dir/packaging/io.github.marqz.Cadence.yml"
+    flatpak run --filesystem="$work":create org.flatpak.Builder --disable-rofiles-fuse --default-branch=stable --repo="$work/repo" --state-dir="$work/state" "$work/build" "$source_dir/packaging/io.github.marqzdt.Cadence.yml"
 fi
 
 bundle="$out_dir/Cadence-${version}-${arch}.flatpak"
-flatpak build-bundle "$work/repo" "$bundle" io.github.marqz.Cadence stable
+flatpak build-bundle "$work/repo" "$bundle" io.github.marqzdt.Cadence stable
 printf '\nFlatpak package generated at: %s\n' "$bundle"

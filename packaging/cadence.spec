@@ -9,6 +9,10 @@ Requires:       glibc
 Requires:       fontconfig
 Requires:       libxkbcommon
 Requires:       libxkbcommon-x11
+Requires:       libX11
+Requires:       libX11-xcb
+Requires:       libXcursor
+Requires:       libXi
 Recommends:     ffmpeg
 
 %global debug_package %{nil}

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Cadence
+Comment=Kinetic captions and dynamic titles for FilmCraft, EffectCraft, and DaVinci Resolve
+Exec=cadence
+Icon=io.github.marqz.Cadence
+Terminal=false
+Categories=AudioVideo;Video;Graphics;

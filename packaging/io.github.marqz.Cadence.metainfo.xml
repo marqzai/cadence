@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.marqz.Cadence</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>AGPL-3.0-or-later</project_license>
+  <name>Cadence</name>
+  <summary>Local studio for kinetic captions and animated titles</summary>
+  <description>
+    <p>
+      Cadence is a 100% local desktop studio for creating kinetic captions and animated
+      dynamic titles, featuring 41 templates, local word-level transcription, 3-level
+      customization (Global, Cue, and Word), local AI Creative Direction, CLI, MCP server,
+      and direct integration with FilmCraft, EffectCraft, and DaVinci Resolve.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.marqz.Cadence.desktop</launchable>
+  <url type="homepage">https://github.com/murphases/cadence</url>
+  <url type="bugtracker">https://github.com/murphases/cadence/issues</url>
+  <provides>
+    <binary>cadence</binary>
+    <binary>cadence-cli</binary>
+    <binary>cadence-mcp</binary>
+  </provides>
+  <categories>
+    <category>AudioVideo</category>
+    <category>Video</category>
+    <category>Graphics</category>
+  </categories>
+  <content_rating type="oars-1.1" />
+</component>

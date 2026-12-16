@@ -1,0 +1,16 @@
+title = "Cadence Gitleaks Configuration"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Example files, tests with mock tokens, and Cadence binary assets"
+paths = [
+  '''^\.env\.example$''',
+  '''^assets/(fonts|icons|previews)/''',
+  '''^Cargo\.lock$''',
+  '''^crates/captions-client/src/tests\.rs$''',
+]
+regexes = [
+  '''0{64}''',
+]

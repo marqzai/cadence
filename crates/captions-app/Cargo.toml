@@ -1,0 +1,31 @@
+[package]
+name = "captions-app"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+captions-client = { version = "0.1.0", path = "../captions-client" }
+captions-core = { version = "0.1.0", path = "../captions-core" }
+eframe = "0.38.0"
+egui = "0.38.0"
+gif = "0.14.2"
+rfd = "0.18.0"
+serde = { version = "1.0.230", features = ["derive"] }
+serde_json = "1.0.157"
+
+[[bin]]
+name = "cadence"
+path = "src/main.rs"
+
+[[bin]]
+name = "cadence-cli"
+path = "src/bin/cli.rs"
+
+[[bin]]
+name = "cadence-mcp"
+path = "src/bin/mcp.rs"
+
+[lib]
+name = "cadence"
+path = "src/lib.rs"

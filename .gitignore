@@ -1,0 +1,35 @@
+# Build and packaging
+target/
+dist/
+.flatpak-builder/
+*.AppImage
+*.deb
+*.rpm
+*.flatpak
+
+# Media / temporary renders
+*.mov
+*.mp4
+*.webm
+*.wav
+*.mp3
+
+# Local environment variables
+.env
+.env.*
+!.env.example
+
+# Local/private AI agent files
+CLAUDE.local.md
+.claude/settings.local.json
+.cursor/mcp.json
+.agents/skills/
+
+# Editors / OS
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*~
+.vscode/
+.idea/

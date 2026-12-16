@@ -1,0 +1,62 @@
+services:
+  test:
+    build:
+      context: .
+      dockerfile: containers/Dockerfile
+      target: test
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+      - cargo-registry:/usr/local/cargo/registry
+      - cargo-git:/usr/local/cargo/git
+      - cargo-target-test:/workspace/target
+    command: ["cargo", "test", "--workspace"]
+
+  check:
+    build:
+      context: .
+      dockerfile: containers/Dockerfile
+      target: test
+    working_dir: /workspace
+    volumes:
+      - .:/workspace
+      - cargo-registry:/usr/local/cargo/registry
+      - cargo-git:/usr/local/cargo/git
+      - cargo-target-test:/workspace/target
+    command: ["cargo", "check", "--workspace", "--all-targets"]
+
+  build:
+    build:
+      context: .
+      dockerfile: containers/Dockerfile
+      target: package
+    working_dir: /workspace
+    environment:
+      OUT_DIR: /workspace/dist
+    volumes:
+      - .:/workspace
+      - cargo-registry:/usr/local/cargo/registry
+      - cargo-git:/usr/local/cargo/git
+      - cargo-target-release:/workspace/target
+    command: ["sh", "packaging/build-all.sh", "--deb", "--rpm", "--appimage"]
+
+  flatpak:
+    profiles: ["flatpak"]
+    privileged: true
+    build:
+      context: .
+      dockerfile: containers/Dockerfile.flatpak
+    working_dir: /workspace
+    environment:
+      OUT_DIR: /workspace/dist
+    volumes:
+      - .:/workspace
+      - cargo-registry:/usr/local/cargo/registry
+      - cargo-git:/usr/local/cargo/git
+    command: ["sh", "packaging/build-flatpak.sh"]
+
+volumes:
+  cargo-registry:
+  cargo-git:
+  cargo-target-test:
+  cargo-target-release:

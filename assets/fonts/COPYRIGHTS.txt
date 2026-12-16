@@ -1,0 +1,11 @@
+Copyright notices embedded in the bundled font files:
+
+Anton: Copyright 2020 The Anton Project Authors (https://github.com/googlefonts/AntonFont.git)
+Bebas Neue: Copyright 2019 The Bebas Neue Project Authors (https://github.com/dharmatype/Bebas-Neue)
+Caveat: Copyright 2014 The Caveat Project Authors (https://github.com/googlefonts/caveat)
+Oswald: Copyright 2016 The Oswald Project Authors (https://github.com/googlefonts/OswaldFont)
+Playfair Display: Copyright 2017 The Playfair Display Project Authors (https://github.com/clauseggers/Playfair-Display), with Reserved Font Name "Playfair Display".
+Poppins: Copyright 2020 The Poppins Project Authors (https://github.com/itfoundry/Poppins)
+Roboto Mono: Copyright 2015 The Roboto Mono Project Authors (https://github.com/googlefonts/robotomono)
+
+The full licenses, including their own notices, are located in the OFL-*.txt files.

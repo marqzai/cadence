@@ -1,0 +1,45 @@
+# flatpak-builder --user --install --force-clean build packaging/io.github.marqz.Cadence.yml
+# (vendor the crates first: `cargo vendor` + cargo config, or build offline with flatpak-cargo-generator)
+app-id: io.github.marqz.Cadence
+runtime: org.freedesktop.Platform
+runtime-version: '25.08'
+sdk: org.freedesktop.Sdk
+sdk-extensions:
+  - org.freedesktop.Sdk.Extension.rust-stable
+command: cadence
+finish-args:
+  - --share=network          # localhost control channel of the editors
+  - --share=ipc
+  - --socket=x11
+  - --socket=wayland
+  - --device=dri
+  - --filesystem=~/.local/share/cadence:create   # rendered clips shared with the editors
+  - --filesystem=xdg-config/cadence:create
+  - --filesystem=xdg-documents                   # SRT / project files
+  - --filesystem=host-os:ro                     # host fonts under /run/host/usr/share/fonts
+  - --filesystem=xdg-data/fonts:ro
+  - --filesystem=~/.fonts:ro
+  - --env=CADENCE_FFMPEG=/usr/bin/ffmpeg
+  - --talk-name=org.freedesktop.Flatpak          # launch the editors (flatpak-spawn --host)
+build-options:
+  append-path: /usr/lib/sdk/rust-stable/bin
+modules:
+  - name: cadence
+    buildsystem: simple
+    build-commands:
+      - cargo build --release --offline -p captions-app
+      - install -Dm755 target/release/cadence /app/bin/cadence
+      - install -Dm755 target/release/cadence-cli /app/bin/cadence-cli
+      - install -Dm755 target/release/cadence-mcp /app/bin/cadence-mcp
+      - install -Dm644 packaging/io.github.marqz.Cadence.desktop /app/share/applications/io.github.marqz.Cadence.desktop
+      - install -Dm644 packaging/io.github.marqz.Cadence.metainfo.xml /app/share/metainfo/io.github.marqz.Cadence.metainfo.xml
+      - install -Dm644 assets/icons/cadence-512.png /app/share/icons/hicolor/512x512/apps/io.github.marqz.Cadence.png
+      - install -Dm644 assets/icons/cadence-256.png /app/share/icons/hicolor/256x256/apps/io.github.marqz.Cadence.png
+      - install -Dm644 assets/icons/cadence-128.png /app/share/icons/hicolor/128x128/apps/io.github.marqz.Cadence.png
+      - install -Dm644 assets/icons/cadence-64.png /app/share/icons/hicolor/64x64/apps/io.github.marqz.Cadence.png
+      - install -Dm644 LICENSE /app/share/licenses/cadence/LICENSE
+      - install -d /app/share/licenses/cadence/fonts
+      - install -m644 assets/fonts/*.txt assets/fonts/README.md /app/share/licenses/cadence/fonts/
+    sources:
+      - type: dir
+        path: ..

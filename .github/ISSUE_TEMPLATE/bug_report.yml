@@ -1,0 +1,62 @@
+name: Bug Report
+description: Report an error or unexpected behavior in Cadence (GUI, CLI, MCP, or editor integration).
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Fill in the fields below to help us reproduce the issue.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Affected component
+      options:
+        - Desktop app (cadence)
+        - CLI (cadence-cli)
+        - MCP Server (cadence-mcp)
+        - Render engine / Templates (captions-core)
+        - FilmCraft / EffectCraft / DaVinci Resolve integration
+        - Transcription (faster-whisper) / Creative Direction (llama.cpp)
+        - Packaging (Flatpak / .deb / .rpm / AppImage)
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Problem description
+      description: What happened and what did you expect?
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open project ...
+        2. Select template ...
+        3. Run ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      placeholder: |
+        - OS / Distro:
+        - Installation method (Flatpak / .deb / .rpm / AppImage / cargo):
+        - Cadence version / commit:
+        - Video editor and version (if applicable):
+        - FFmpeg version (if applicable):
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or error output (optional)
+      render: shell

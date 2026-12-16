@@ -1,0 +1,16 @@
+---
+description: Conventions, architecture, and fixed rules for the Cadence repository
+alwaysApply: true
+---
+
+Follow all instructions in `AGENTS.md` (the project's single source of truth) and consult `README.md` and `docs/ARCHITECTURE.md` before proposing structural changes.
+
+Essential rules:
+- Rust workspace with 3 crates (`captions-core`, `captions-client`, `captions-app`) and 3 binaries (`cadence`, `cadence-cli`, `cadence-mcp`).
+- `captions-core` must have no UI or network dependencies; all rendering is deterministic via `render_frame_with_words`.
+- Each template lives in `crates/captions-core/src/templates/<id>.rs` exposing `DEF: TemplateDef`.
+- Style edits at higher levels must preserve specific overrides via `Style::propagate_diff`.
+- Maintain parity across the GUI, `cadence-cli` (`--json`), and `cadence-mcp` over `.ccproj` projects.
+- Code, identifiers, comments, documentation, and internal files are in English; the desktop app UI supports English and Portuguese.
+- Never modify repositories or Flatpaks of external editors.
+- Run `cargo test --workspace` after code changes.

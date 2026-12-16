@@ -1,0 +1,40 @@
+name: Feature or Template Request
+description: Propose a new feature, animated template, UX improvement, or integration.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - New animated template
+        - Desktop interface (GUI)
+        - CLI / MCP Server
+        - Video editor integration
+        - Local transcription / Creative Direction
+        - Other
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or need
+      description: Which editing or automation workflow are you trying to improve?
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution
+      description: Describe how you envision this feature working.
+    validations:
+      required: true
+
+  - type: textarea
+    id: references
+    attributes:
+      label: References or examples (optional)
+      description: Links, screenshots, or JSON/CLI examples.

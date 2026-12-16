@@ -211,7 +211,7 @@ render_frame_with_words(template, text, style, words, w, h, t, dur) ──► RG
 
 ## Packaging and Docker
 
-All packages are built into `dist/` containing the `cadence`, `cadence-cli`, and `cadence-mcp` binaries, icon, `.desktop`, AppStream metadata, and licenses (`AGPL-3.0-or-later` + OFL):
+All packages are built into `dist/` containing the `cadence`, `cadence-cli`, and `cadence-mcp` binaries, icon, `.desktop`, AppStream metadata, and licenses (`AGPL-3.0-or-later` + OFL): The AppImage requires compatible graphics drivers and system libraries, including fontconfig, X11, and a Vulkan loader.
 
 ```bash
 # Build all formats at once

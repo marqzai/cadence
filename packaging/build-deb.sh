@@ -59,8 +59,8 @@ Section: video
 Priority: optional
 Architecture: ${deb_arch}
 Installed-Size: ${installed_size}
-Depends: libc6, libgcc-s1, libfontconfig1, libxkbcommon0, libxkbcommon-x11-0, libx11-6, libx11-xcb1, libxcursor1, libxi6
-Recommends: ffmpeg
+Depends: libc6, libgcc-s1, libfontconfig1, libxkbcommon0, libxkbcommon-x11-0, libx11-6, libx11-xcb1, libxcursor1, libxi6, libvulkan1
+Recommends: ffmpeg, mesa-vulkan-drivers
 Maintainer: Cadence Contributors <cadence@users.noreply.github.com>
 Description: Local studio for kinetic captions and animated titles
  Cadence is a 100% local desktop studio for creating kinetic captions and

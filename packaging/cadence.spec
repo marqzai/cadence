@@ -13,7 +13,9 @@ Requires:       libX11
 Requires:       libX11-xcb
 Requires:       libXcursor
 Requires:       libXi
+Requires:       vulkan-loader
 Recommends:     ffmpeg
+Recommends:     mesa-vulkan-drivers
 
 %global debug_package %{nil}
 
